@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Danh sách đơn hàng</h3>
+<form class="row g-2 mb-3">
+  <div class="col-4"><input class="form-control" name="q" value="{{ q }}" placeholder="Tìm theo mã đơn / khách hàng"></div>
+  <div class="col-3"><select class="form-select" name="status"><option value="">--Tất cả trạng thái--</option>{% for value,label in status_choices %}<option value="{{ value }}" {% if status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+  <div class="col-2"><button class="btn btn-primary">Lọc</button></div>
+</form>
+<table class="table table-striped">
+<thead><tr><th>Mã đơn</th><th>Khách hàng</th><th>Mã SP</th><th>SL</th><th>Trạng thái</th><th></th></tr></thead>
+<tbody>
+{% for o in orders %}
+<tr>
+  <td>{{ o.order_code }}</td><td>{{ o.customer.name }}</td><td>{{ o.product_code }}</td><td>{{ o.quantity }}</td><td>{{ o.get_status_display }}</td>
+  <td><a href="{% url 'workorder_detail' o.pk %}" class="btn btn-sm btn-outline-primary">Chi tiết</a></td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}

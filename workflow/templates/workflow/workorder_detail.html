@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>{{ order.order_code }} - {{ order.product_code }}</h3>
+<p>Khách hàng: <b>{{ order.customer.name }}</b> | Trạng thái: <b>{{ order.get_status_display }}</b></p>
+<p>Size: {{ order.size_info }} | Số lượng: {{ order.quantity }}</p>
+<div class="mb-3">
+  <a class="btn btn-warning" href="{% url 'workorder_update' order.pk %}">Sửa</a>
+  <a class="btn btn-danger" href="{% url 'workorder_delete' order.pk %}">Xóa</a>
+</div>
+<h5>Lịch sử trạng thái</h5>
+<ul class="list-group">
+{% for h in histories %}
+  <li class="list-group-item">{{ h.changed_at }}: {{ h.from_status }} → {{ h.to_status }} bởi {{ h.changed_by }}</li>
+{% endfor %}
+</ul>
+{% endblock %}

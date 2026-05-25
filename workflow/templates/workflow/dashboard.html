@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Dashboard tổng hợp</h3>
+<div class="row g-3 mb-3">
+  <div class="col"><div class="card"><div class="card-body">Tổng đơn: <b>{{ total_orders }}</b></div></div></div>
+  <div class="col"><div class="card"><div class="card-body">Đang xử lý: <b>{{ processing_orders }}</b></div></div></div>
+  <div class="col"><div class="card"><div class="card-body">Hoàn thành: <b>{{ done_orders }}</b></div></div></div>
+</div>
+<table class="table table-bordered">
+  <thead><tr><th>Trạng thái</th><th>Số lượng</th></tr></thead>
+  <tbody>
+    {% for item in status_counts %}
+    <tr><td>{{ item.status }}</td><td>{{ item.total }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
